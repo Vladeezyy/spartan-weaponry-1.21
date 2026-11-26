@@ -36,6 +36,13 @@ neoForge {
             client()
             systemProperty 'spartanweaponry.stress', 'true'
         }
+        // Overgeared compatibility check (port/OvergearedScene): -Pwith_overgeared to run it with Overgeared
+        overgeared {
+            client()
+            systemProperty 'spartanweaponry.overgeared', 'true'
+            systemProperty 'spartanweaponry.overgeared.expected', project.hasProperty('with_overgeared') ? 'true' : 'false'
+            systemProperty 'spartanweaponry.scene.lang', project.findProperty('scene_lang') ?: 'en_us'
+        }
         server {
             server()
             programArgument '--nogui'
@@ -62,6 +69,10 @@ dependencies {
     if (!project.hasProperty('no_compat_mods')) {
         localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
         localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+    }
+    // Overgeared (smithing anvil forging; our recipes for it are resourcepacks/overgeared): -Pwith_overgeared
+    if (project.hasProperty('with_overgeared')) {
+        localRuntime "maven.modrinth:overgeared:${compat_overgeared_neoforge}"
     }
     // Popular client / performance mods and the optional integrations for compatibility runs (-Pwith_compat)
     if (project.hasProperty('with_compat')) {

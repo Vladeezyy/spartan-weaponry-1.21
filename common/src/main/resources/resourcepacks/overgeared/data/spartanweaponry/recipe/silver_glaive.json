@@ -1,0 +1,59 @@
+{
+  "type": "overgeared:forging",
+  "neoforge:conditions": [
+    {
+      "type": "spartanweaponry:type_disabled",
+      "disabled": [
+        "glaive",
+        "silver"
+      ]
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/silver"
+      }
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "spartanweaponry:type_disabled",
+      "disabled": [
+        "glaive",
+        "silver"
+      ]
+    },
+    {
+      "condition": "spartanweaponry:tag_not_empty",
+      "tag": "c:ingots/silver"
+    }
+  ],
+  "category": "tool_heads",
+  "group": "spartanweaponry:glaive",
+  "blueprint": [
+    "glaive"
+  ],
+  "tier": "stone",
+  "hammering": 3,
+  "has_quality": true,
+  "has_polishing": true,
+  "need_quenching": true,
+  "show_notification": true,
+  "pattern": [
+    " #",
+    " #",
+    " /"
+  ],
+  "key": {
+    "#": {
+      "item": "overgeared:heated_silver_ingot"
+    },
+    "/": {
+      "item": "spartanweaponry:pole"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:silver_glaive"
+  }
+}

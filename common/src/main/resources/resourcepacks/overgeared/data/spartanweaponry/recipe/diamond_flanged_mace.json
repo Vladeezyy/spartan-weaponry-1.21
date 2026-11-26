@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:smithing_transform",
+  "neoforge:conditions": [
+    {
+      "type": "spartanweaponry:type_disabled",
+      "disabled": [
+        "flanged_mace",
+        "steel"
+      ]
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "spartanweaponry:type_disabled",
+      "disabled": [
+        "flanged_mace",
+        "steel"
+      ]
+    }
+  ],
+  "template": {
+    "item": "overgeared:diamond_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "spartanweaponry:steel_flanged_mace"
+  },
+  "addition": {
+    "tag": "c:gems/diamond"
+  },
+  "result": {
+    "id": "spartanweaponry:diamond_flanged_mace"
+  }
+}

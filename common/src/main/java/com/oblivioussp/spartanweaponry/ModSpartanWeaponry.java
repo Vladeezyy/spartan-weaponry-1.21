@@ -27,6 +27,8 @@ public class ModSpartanWeaponry
 {
 	// Mod information
 	public static final String ID = "spartanweaponry";
+	/** Overgeared (smithing anvil forging): our recipes for it are a built-in data pack enabled only with it installed */
+	public static final String OVERGEARED = "overgeared";
 	public static final String NAME = "Spartan Weaponry";
 
 	/** Creates the registrars (loading the classes is enough); the loader registers their entries afterwards. */

@@ -1,0 +1,59 @@
+{
+  "type": "overgeared:forging",
+  "neoforge:conditions": [
+    {
+      "type": "spartanweaponry:type_disabled",
+      "disabled": [
+        "glaive",
+        "constantan"
+      ]
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/constantan"
+      }
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "spartanweaponry:type_disabled",
+      "disabled": [
+        "glaive",
+        "constantan"
+      ]
+    },
+    {
+      "condition": "spartanweaponry:tag_not_empty",
+      "tag": "c:ingots/constantan"
+    }
+  ],
+  "category": "tool_heads",
+  "group": "spartanweaponry:glaive",
+  "blueprint": [
+    "glaive"
+  ],
+  "tier": "iron",
+  "hammering": 4,
+  "has_quality": true,
+  "has_polishing": true,
+  "need_quenching": false,
+  "show_notification": true,
+  "pattern": [
+    " #",
+    " #",
+    " /"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/constantan"
+    },
+    "/": {
+      "item": "spartanweaponry:pole"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:constantan_glaive"
+  }
+}

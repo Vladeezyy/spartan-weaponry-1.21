@@ -9,13 +9,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.oblivioussp.spartanweaponry.fabric.FabricItemHooks;
 
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -35,12 +35,12 @@ public abstract class ItemStackMixin
 	@Shadow
 	public abstract boolean isDamageableItem();
 
-	@Inject(method = "getMaxDamage", at = @At("HEAD"), cancellable = true)
-	private void spartanweaponry$getMaxDamage(CallbackInfoReturnable<Integer> cir)
+	/** IItemExtension#getMaxDamage(ItemStack). Replaces the component read, not the whole method: other mods' injections at its RETURN (Overgeared's forging quality) still apply. */
+	@WrapOperation(method = "getMaxDamage", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getOrDefault(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;"))
+	private Object spartanweaponry$getMaxDamage(ItemStack stack, DataComponentType<?> type, Object fallback, Operation<Object> original)
 	{
-		int max = FabricItemHooks.getMaxDamage((ItemStack)(Object)this);
-		if(max >= 0)
-			cir.setReturnValue(max);
+		int max = FabricItemHooks.getMaxDamage(stack);
+		return max >= 0 ? Integer.valueOf(max) : original.call(stack, type, fallback);
 	}
 
 	/** Both forEachModifier methods (slot group: tooltips; slot: the entity's attributes; a name alone selects one of them): IItemExtension#getDefaultAttributeModifiers(ItemStack). */

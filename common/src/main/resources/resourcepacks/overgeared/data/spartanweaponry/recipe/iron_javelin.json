@@ -1,0 +1,44 @@
+{
+  "type": "overgeared:forging",
+  "neoforge:conditions": [
+    {
+      "type": "spartanweaponry:type_disabled",
+      "disabled": [
+        "javelin"
+      ]
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "spartanweaponry:type_disabled",
+      "disabled": [
+        "javelin"
+      ]
+    }
+  ],
+  "category": "tool_heads",
+  "group": "spartanweaponry:javelin",
+  "blueprint": [
+    "javelin"
+  ],
+  "tier": "stone",
+  "hammering": 3,
+  "has_quality": true,
+  "has_polishing": true,
+  "need_quenching": true,
+  "show_notification": true,
+  "pattern": [
+    "/#"
+  ],
+  "key": {
+    "#": {
+      "item": "overgeared:heated_iron_ingot"
+    },
+    "/": {
+      "item": "spartanweaponry:pole"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:iron_javelin"
+  }
+}

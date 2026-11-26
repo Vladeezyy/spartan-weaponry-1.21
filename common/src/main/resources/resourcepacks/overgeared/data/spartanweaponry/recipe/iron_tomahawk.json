@@ -1,0 +1,45 @@
+{
+  "type": "overgeared:forging",
+  "neoforge:conditions": [
+    {
+      "type": "spartanweaponry:type_disabled",
+      "disabled": [
+        "tomahawk"
+      ]
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "spartanweaponry:type_disabled",
+      "disabled": [
+        "tomahawk"
+      ]
+    }
+  ],
+  "category": "tool_heads",
+  "group": "spartanweaponry:tomahawk",
+  "blueprint": [
+    "tomahawk"
+  ],
+  "tier": "stone",
+  "hammering": 3,
+  "has_quality": true,
+  "has_polishing": true,
+  "need_quenching": true,
+  "show_notification": true,
+  "pattern": [
+    "|#",
+    " #"
+  ],
+  "key": {
+    "#": {
+      "item": "overgeared:heated_iron_ingot"
+    },
+    "|": {
+      "item": "spartanweaponry:handle"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:iron_tomahawk"
+  }
+}

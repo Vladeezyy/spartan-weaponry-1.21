@@ -1,0 +1,45 @@
+{
+  "type": "overgeared:forging",
+  "neoforge:conditions": [
+    {
+      "type": "spartanweaponry:type_disabled",
+      "disabled": [
+        "parrying_dagger"
+      ]
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "spartanweaponry:type_disabled",
+      "disabled": [
+        "parrying_dagger"
+      ]
+    }
+  ],
+  "category": "tool_heads",
+  "group": "spartanweaponry:parrying_dagger",
+  "blueprint": [
+    "parrying_dagger"
+  ],
+  "tier": "stone",
+  "hammering": 3,
+  "has_quality": true,
+  "has_polishing": true,
+  "need_quenching": false,
+  "show_notification": true,
+  "pattern": [
+    " #",
+    "#|"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/gold"
+    },
+    "|": {
+      "item": "spartanweaponry:handle"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:golden_parrying_dagger"
+  }
+}

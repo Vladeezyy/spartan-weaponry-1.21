@@ -22,6 +22,12 @@ import com.oblivioussp.spartanweaponry.util.ClientConfig;
 import com.oblivioussp.spartanweaponry.util.Config;
 
 import net.minecraft.commands.synchronization.ArgumentTypeInfos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.repository.PackSource;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.PackType;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -82,6 +88,7 @@ public class SpartanWeaponryNeoForge
 		modBus.addListener(SpartanWeaponryNeoForge::registerCapabilities);
 		modBus.addListener((ModConfigEvent.Loading ev) -> onConfig(ev.getConfig()));
 		modBus.addListener((ModConfigEvent.Reloading ev) -> onConfig(ev.getConfig()));
+		modBus.addListener(SpartanWeaponryNeoForge::addPacks);
 
 		IEventBus bus = NeoForge.EVENT_BUS;
 		// 1.20.1 LivingAttackEvent (HIGH: the melee block sees the unmodified damage), then LivingHurtEvent
@@ -166,6 +173,14 @@ public class SpartanWeaponryNeoForge
 	private static ResourceLocation id(String path)
 	{
 		return ResourceLocation.fromNamespaceAndPath(ModSpartanWeaponry.ID, path);
+	}
+
+	/** The Overgeared data pack (weapons forged on its smithing anvil), only with Overgeared: without it the pack would name its recipe types. */
+	private static void addPacks(AddPackFindersEvent ev)
+	{
+		if(ev.getPackType() == PackType.SERVER_DATA && ModList.get().isLoaded(ModSpartanWeaponry.OVERGEARED))
+			ev.addPackFinders(ResourceLocation.fromNamespaceAndPath(ModSpartanWeaponry.ID, "resourcepacks/overgeared"), PackType.SERVER_DATA,
+					Component.literal("Spartan Weaponry: Overgeared"), PackSource.BUILT_IN, true, Pack.Position.TOP);
 	}
 
 	private static void registerPayloads(RegisterPayloadHandlersEvent ev)

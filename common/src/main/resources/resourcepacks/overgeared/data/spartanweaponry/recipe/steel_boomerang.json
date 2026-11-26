@@ -1,0 +1,59 @@
+{
+  "type": "overgeared:forging",
+  "neoforge:conditions": [
+    {
+      "type": "spartanweaponry:type_disabled",
+      "disabled": [
+        "boomerang",
+        "steel"
+      ]
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/steel"
+      }
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "spartanweaponry:type_disabled",
+      "disabled": [
+        "boomerang",
+        "steel"
+      ]
+    },
+    {
+      "condition": "spartanweaponry:tag_not_empty",
+      "tag": "c:ingots/steel"
+    }
+  ],
+  "category": "tool_heads",
+  "group": "spartanweaponry:boomerang",
+  "blueprint": [
+    "boomerang"
+  ],
+  "tier": "iron",
+  "hammering": 4,
+  "has_quality": true,
+  "has_polishing": true,
+  "need_quenching": true,
+  "show_notification": true,
+  "pattern": [
+    "#PP",
+    "P  ",
+    "P  "
+  ],
+  "key": {
+    "#": {
+      "item": "overgeared:heated_steel_ingot"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:steel_boomerang"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "type": "overgeared:forging",
+  "neoforge:conditions": [
+    {
+      "type": "spartanweaponry:type_disabled",
+      "disabled": [
+        "battleaxe"
+      ]
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "spartanweaponry:type_disabled",
+      "disabled": [
+        "battleaxe"
+      ]
+    }
+  ],
+  "category": "tool_heads",
+  "group": "spartanweaponry:battleaxe",
+  "blueprint": [
+    "battleaxe"
+  ],
+  "tier": "stone",
+  "hammering": 4,
+  "has_quality": true,
+  "has_polishing": true,
+  "need_quenching": true,
+  "show_notification": true,
+  "pattern": [
+    "###",
+    "#/#",
+    " | "
+  ],
+  "key": {
+    "#": {
+      "item": "overgeared:heated_iron_ingot"
+    },
+    "/": {
+      "tag": "c:rods/wooden"
+    },
+    "|": {
+      "item": "spartanweaponry:handle"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:iron_battleaxe"
+  }
+}

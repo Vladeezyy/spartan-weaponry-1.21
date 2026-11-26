@@ -11,6 +11,7 @@ public final class FabricSceneHooks
 		{
 			DevScene.onTick();
 			StressScene.onTick();
+			OvergearedScene.onTick();
 		});
 	}
 }

@@ -34,6 +34,8 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.minecraft.network.chat.Component;
+import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -74,6 +76,10 @@ public class SpartanWeaponryFabric implements ModInitializer
 		ResourceConditions.register(TypeDisabledResourceCondition.TYPE);
 		ResourceConditions.register(TagNotEmptyResourceCondition.TYPE);
 		ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(DecapitationModifiers.INSTANCE);
+		// The Overgeared data pack (weapons forged on its smithing anvil), only with Overgeared: without it the pack would name its recipe types
+		if(FabricLoader.getInstance().isModLoaded(ModSpartanWeaponry.OVERGEARED))
+			ResourceManagerHelper.registerBuiltinResourcePack(ResourceLocation.fromNamespaceAndPath(ModSpartanWeaponry.ID, "overgeared"),
+					FabricLoader.getInstance().getModContainer(ModSpartanWeaponry.ID).orElseThrow(), Component.literal("Spartan Weaponry: Overgeared"), ResourcePackActivationType.ALWAYS_ENABLED);
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> ModCommands.registerCommands(dispatcher));
 		ModCommands.registerArgumentTypes(new ModCommands.ArgumentRegistrar()

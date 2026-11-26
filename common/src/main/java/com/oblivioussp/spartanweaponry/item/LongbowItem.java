@@ -109,6 +109,17 @@ public class LongbowItem extends BowItem implements IReloadable
 		defaultModifiers = WeaponAttributes.toItemModifiers(modifiers);
 	}
 	
+	/**
+	 * The weapon's modifiers also for code that asks the item, not the stack (vanilla returns none; the stack version
+	 * gives the same). On Fabric, Overgeared rebuilds the modifiers of a stack with a forging quality from this method:
+	 * without it a forged weapon hit like a bare hand.
+	 */
+	@Override
+	public ItemAttributeModifiers getDefaultAttributeModifiers()
+	{
+		return defaultModifiers;
+	}
+
 	// NeoForge IItemExtension (Fabric: a mixin)
 	public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack)
     {

@@ -103,7 +103,7 @@ public class SpartanWeaponryFabricClient implements ClientModInitializer
 		});
 		
 		// The test scenes (dev runs only, not in the jar)
-		if(System.getProperty("spartanweaponry.scene") != null || System.getProperty("spartanweaponry.stress") != null)
+		if(System.getProperty("spartanweaponry.scene") != null || System.getProperty("spartanweaponry.stress") != null || System.getProperty("spartanweaponry.overgeared") != null)
 		{
 			try
 			{

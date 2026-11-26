@@ -1,0 +1,46 @@
+{
+  "type": "overgeared:forging",
+  "neoforge:conditions": [
+    {
+      "type": "spartanweaponry:type_disabled",
+      "disabled": [
+        "battle_hammer"
+      ]
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "spartanweaponry:type_disabled",
+      "disabled": [
+        "battle_hammer"
+      ]
+    }
+  ],
+  "category": "tool_heads",
+  "group": "spartanweaponry:battle_hammer",
+  "blueprint": [
+    "battle_hammer"
+  ],
+  "tier": "stone",
+  "hammering": 5,
+  "has_quality": true,
+  "has_polishing": true,
+  "need_quenching": false,
+  "show_notification": true,
+  "pattern": [
+    "###",
+    "###",
+    " | "
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/gold"
+    },
+    "|": {
+      "item": "spartanweaponry:handle"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:golden_battle_hammer"
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "attribute": "minecraft:generic.attack_damage",
+  "targets": [
+    {
+      "type": "item",
+      "id": "spartanweaponry:aluminum_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:aluminum_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:aluminum_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:aluminum_tomahawk"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:bronze_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:bronze_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:bronze_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:bronze_tomahawk"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:constantan_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:constantan_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:constantan_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:constantan_tomahawk"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:copper_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:copper_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:copper_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:copper_tomahawk"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:diamond_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:diamond_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:diamond_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:diamond_tomahawk"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:electrum_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:electrum_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:electrum_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:electrum_tomahawk"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:golden_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:golden_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:golden_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:golden_tomahawk"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:invar_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:invar_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:invar_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:invar_tomahawk"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:iron_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:iron_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:iron_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:iron_tomahawk"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:lead_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:lead_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:lead_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:lead_tomahawk"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:netherite_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:netherite_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:netherite_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:netherite_tomahawk"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:nickel_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:nickel_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:nickel_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:nickel_tomahawk"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:platinum_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:platinum_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:platinum_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:platinum_tomahawk"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:silver_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:silver_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:silver_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:silver_tomahawk"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:steel_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:steel_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:steel_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:steel_tomahawk"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:stone_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:stone_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:stone_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:stone_tomahawk"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:tin_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:tin_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:tin_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:tin_tomahawk"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:wooden_boomerang"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:wooden_javelin"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:wooden_throwing_knife"
+    },
+    {
+      "type": "item",
+      "id": "spartanweaponry:wooden_tomahawk"
+    }
+  ],
+  "qualities": {
+    "poor": {
+      "operation": "add",
+      "amount": -1.0
+    },
+    "well": {
+      "operation": "add",
+      "amount": 0.0
+    },
+    "expert": {
+      "operation": "add",
+      "amount": 1.5
+    },
+    "perfect": {
+      "operation": "add",
+      "amount": 2.0
+    },
+    "master": {
+      "operation": "add",
+      "amount": 3.0
+    }
+  }
+}

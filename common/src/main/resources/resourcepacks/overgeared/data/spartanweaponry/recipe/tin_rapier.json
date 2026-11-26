@@ -1,0 +1,59 @@
+{
+  "type": "overgeared:forging",
+  "neoforge:conditions": [
+    {
+      "type": "spartanweaponry:type_disabled",
+      "disabled": [
+        "rapier",
+        "tin"
+      ]
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/tin"
+      }
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "spartanweaponry:type_disabled",
+      "disabled": [
+        "rapier",
+        "tin"
+      ]
+    },
+    {
+      "condition": "spartanweaponry:tag_not_empty",
+      "tag": "c:ingots/tin"
+    }
+  ],
+  "category": "tool_heads",
+  "group": "spartanweaponry:rapier",
+  "blueprint": [
+    "rapier"
+  ],
+  "tier": "stone",
+  "hammering": 4,
+  "has_quality": true,
+  "has_polishing": true,
+  "need_quenching": false,
+  "show_notification": true,
+  "pattern": [
+    "  #",
+    "## ",
+    "|# "
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/tin"
+    },
+    "|": {
+      "item": "spartanweaponry:handle"
+    }
+  },
+  "result": {
+    "id": "spartanweaponry:tin_rapier"
+  }
+}

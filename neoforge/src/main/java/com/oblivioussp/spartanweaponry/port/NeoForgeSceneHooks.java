@@ -27,5 +27,6 @@ public final class NeoForgeSceneHooks
 	{
 		DevScene.onTick();
 		StressScene.onTick();
+		OvergearedScene.onTick();
 	}
 }

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:smithing_transform",
+  "neoforge:conditions": [
+    {
+      "type": "spartanweaponry:type_disabled",
+      "disabled": [
+        "pike",
+        "steel"
+      ]
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "spartanweaponry:type_disabled",
+      "disabled": [
+        "pike",
+        "steel"
+      ]
+    }
+  ],
+  "template": {
+    "item": "overgeared:diamond_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "spartanweaponry:steel_pike"
+  },
+  "addition": {
+    "tag": "c:gems/diamond"
+  },
+  "result": {
+    "id": "spartanweaponry:diamond_pike"
+  }
+}

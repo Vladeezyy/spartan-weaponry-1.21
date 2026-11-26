@@ -139,6 +139,17 @@ public class SwordBaseItem extends SwordItem implements IWeaponTraitContainer<Sw
 			};
 	}*/
 	
+	/**
+	 * The weapon's modifiers also for code that asks the item, not the stack (vanilla returns none; the stack version
+	 * gives the same). On Fabric, Overgeared rebuilds the modifiers of a stack with a forging quality from this method:
+	 * without it a forged weapon hit like a bare hand.
+	 */
+	@Override
+	public ItemAttributeModifiers getDefaultAttributeModifiers()
+	{
+		return defaultModifiers;
+	}
+
 	/** Damage, speed and trait attributes (rebuilt on every reload from the config and the weapon_attributes data) */
 	// NeoForge IItemExtension (Fabric: a mixin)
 	public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack)

@@ -1,0 +1,26 @@
+{
+  "tooltypes": [
+    "dagger",
+    "parrying_dagger",
+    "longsword",
+    "katana",
+    "saber",
+    "rapier",
+    "greatsword",
+    "battle_hammer",
+    "warhammer",
+    "spear",
+    "halberd",
+    "pike",
+    "lance",
+    "battleaxe",
+    "flanged_mace",
+    "glaive",
+    "quarterstaff",
+    "scythe",
+    "throwing_knife",
+    "tomahawk",
+    "javelin",
+    "boomerang"
+  ]
+}

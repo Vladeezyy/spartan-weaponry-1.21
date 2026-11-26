@@ -25,7 +25,8 @@ dependencies {
         officialMojangMappings()
         parchment("org.parchmentmc.data:parchment-${parchment_minecraft}:${parchment_version}@zip")
     }
-    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    // Overgeared needs Fabric Loader 0.17.2+ (the jar itself still accepts the older loader)
+    modImplementation "net.fabricmc:fabric-loader:${project.hasProperty('with_overgeared') ? compat_fabric_loader_overgeared : fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     // NeoForge's config API (the config of the NeoForge version) on Fabric; a required mod
     modImplementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
@@ -37,6 +38,10 @@ dependencies {
     modCompileOnly "maven.modrinth:shoulder-surfing-reloaded:${shoulder_surfing_version}+fabric"
     // Mod Menu (opens the config screen) in the dev runs only
     modLocalRuntime "maven.modrinth:modmenu:11.0.3"
+    // Overgeared (smithing anvil forging; our recipes for it are resourcepacks/overgeared): -Pwith_overgeared
+    if (project.hasProperty('with_overgeared')) {
+        modLocalRuntime "maven.modrinth:overgeared:${compat_overgeared_fabric}"
+    }
     // Popular client / performance mods and the optional integrations for compatibility runs (-Pwith_compat)
     if (project.hasProperty('with_compat')) {
         modLocalRuntime "maven.modrinth:sodium:${compat_fabric_sodium}"
@@ -72,6 +77,15 @@ loom {
             client()
             name 'Scene'
             vmArg '-Dspartanweaponry.scene=true'
+            vmArg "-Dspartanweaponry.scene.lang=${project.findProperty('scene_lang') ?: 'en_us'}"
+            runDir('run')
+        }
+        // Overgeared compatibility check (port/OvergearedScene): -Pwith_overgeared to run it with Overgeared
+        overgeared {
+            client()
+            name 'Overgeared'
+            vmArg '-Dspartanweaponry.overgeared=true'
+            vmArg "-Dspartanweaponry.overgeared.expected=${project.hasProperty('with_overgeared')}"
             vmArg "-Dspartanweaponry.scene.lang=${project.findProperty('scene_lang') ?: 'en_us'}"
             runDir('run')
         }
