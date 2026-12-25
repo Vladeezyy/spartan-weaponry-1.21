@@ -74,6 +74,12 @@ public class ClientEventHandler
 		}
 	}
 	
+	/** "Can be coated with a Weapon Oil" under the name (the picture of a coated weapon: mixin/client/ItemStackClientMixin). */
+	public static void addOilableLine(ItemStack stack, List<Component> tooltip)
+	{
+		onRenderTooltip(stack, element -> element.ifLeft(text -> tooltip.add(Math.min(1, tooltip.size()), (Component)text)));
+	}
+	
 	/** The vanilla crosshair is hidden while a weapon with its own crosshair is held. */
 	public static boolean hideVanillaCrosshair()
 	{

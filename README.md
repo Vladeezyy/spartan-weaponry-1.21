@@ -2,18 +2,18 @@
 
 <img src="docs/images/logo.png" width="160" alt="Spartan Weaponry logo">
 
-# Spartan Weaponry — NeoForge & Fabric 26.3
+# Spartan Weaponry — NeoForge & Fabric 26.4
 
 **Weapons galore!**
 
-[![Minecraft 26.3](https://img.shields.io/badge/Minecraft-26.3-3c8527)](https://www.minecraft.net)
-[![NeoForge 26.3](https://img.shields.io/badge/NeoForge-26.3.0.95%2B-e0682b)](https://neoforged.net)
-[![Fabric 0.19](https://img.shields.io/badge/Fabric-0.19.5%2B-dbd0b4)](https://fabricmc.net)
+[![Minecraft 26.4](https://img.shields.io/badge/Minecraft-26.4-3c8527)](https://www.minecraft.net)
+[![NeoForge 26.4](https://img.shields.io/badge/NeoForge-26.4.0.34--beta%2B-e0682b)](https://neoforged.net)
+[![Fabric 0.20](https://img.shields.io/badge/Fabric-0.20.1%2B-dbd0b4)](https://fabricmc.net)
 [![License LGPL-3.0](https://img.shields.io/badge/license-LGPL--3.0-blue)](LICENSE)
 
 An unofficial port of **[Spartan Weaponry](https://www.curseforge.com/minecraft/mc-mods/spartan-weaponry)** 3.2.1
-by **ObliviousSpartan** from Minecraft 1.20.1 (Forge) to **NeoForge and Fabric 26.3**, with all of its content. This is the 26.3
-branch; 1.21.1 is on [`main`](../../tree/main), 1.21.11 on [`mc/1.21.11`](../../tree/mc/1.21.11), 26.1.2 on [`mc/26.1.2`](../../tree/mc/26.1.2), 26.2 on [`mc/26.2`](../../tree/mc/26.2).
+by **ObliviousSpartan** from Minecraft 1.20.1 (Forge) to **NeoForge and Fabric 26.4**, with all of its content. This is the 26.4
+branch; 1.21.1 is on [`main`](../../tree/main), 1.21.11 on [`mc/1.21.11`](../../tree/mc/1.21.11), 26.1.2 on [`mc/26.1.2`](../../tree/mc/26.1.2), 26.2 on [`mc/26.2`](../../tree/mc/26.2), 26.3 on [`mc/26.3`](../../tree/mc/26.3).
 
 </div>
 
@@ -58,15 +58,15 @@ thrown and ranged weapons, each with its own traits.
 
 **NeoForge**
 
-- **NeoForge 26.3.0.95** or newer for Minecraft **26.3**.
+- **NeoForge 26.4.0.34-beta** or newer for Minecraft **26.4**.
 
 No other mods needed. Optional: **Curios** (quiver in the back slot), **JEI** (tipped projectile and oil recipes),
-**Shoulder Surfing** 5.x (aims like a bow). EMI and JEED have no 26.3 version yet.
+**Shoulder Surfing** 5.x (aims like a bow). EMI and JEED have no 26.4 version yet.
 
 **Fabric**
 
-- **Fabric Loader 0.19.5** or newer for Minecraft **26.3**.
-- **[Fabric API](https://modrinth.com/mod/fabric-api)** and **[Forge Config API Port](https://modrinth.com/mod/forge-config-api-port)** 21.11.1 or newer (the settings).
+- **Fabric Loader 0.20.1** or newer for Minecraft **26.4**.
+- **[Fabric API](https://modrinth.com/mod/fabric-api)** and **[Forge Config API Port](https://modrinth.com/mod/forge-config-api-port)** 26.4.4 or newer (the settings).
 
 Optional: **JEI** (tipped projectile and oil recipes), **Shoulder Surfing** 5.x. On Fabric the quiver has no back slot (that is Curios, which is NeoForge only); it works from the hotbar.
 
@@ -102,16 +102,14 @@ The full list, with the reasons and what 1.21 changed, is in **[PORTLOG.md](PORT
 
 ## ✅ Tested
 
-- **Functional** (60 checks on NeoForge 26.3.0.95, 58 on Fabric Loader 0.19.5 with Fabric API 0.165.0; the Curios ones
+- **Functional** (74 checks on NeoForge 26.4.1.5 beta, 72 on Fabric Loader 0.20.1 with Fabric API 0.170.1; the Curios ones
   are NeoForge only): longbow, heavy crossbow and javelin with real input, oils, traits (reach, armour piercing,
   two-handed, block, decapitate), Lucky Throw, quivers, mob heads, enchanting table, recipes, oil brewing, loot,
   weaponsmith trades and their prices, mobs with longbows, saving and rejoining, 1.20.1 items, data packs.
-- **Release jar** on a real NeoForge 26.3.0.95 server and a dedicated Fabric server; the scene and the stress scene on a
-  Fabric production client.
-- **Compatibility**: Sodium 0.9.3 beta, Iris 1.11.7, Lithium 0.26.2, FerriteCore 9.0.0, Jade 26.3, Shoulder Surfing 5.2,
-  JEI 31.16, Curios 17. On Fabric with the Complementary shaders on; on NeoForge with the
-  shader pack off, as Iris 1.11.7 for NeoForge 26.3 crashes in its render passes with a shader pack on (with vanilla content too).
-- Not on 26.3: EMI, JEED, ModernFix, Shoulder Surfing 4.x (no 26.3 versions). No stress scene with FPS numbers for 26.3 yet.
+- **Release jar** on a real NeoForge 26.4.1.5 beta server and a dedicated Fabric server. The dev server also starts on
+  Minecraft 26.4 (NeoForge 26.4.0.34 beta, Fabric API 0.169.4).
+- **Compatibility** runs with Sodium, Iris, Lithium, FerriteCore, Jade and Shoulder Surfing: on 26.3, not on 26.4 yet.
+- Not on 26.4: EMI, ModernFix (no 26.4 versions). No stress scene with FPS numbers for 26.4 yet.
 
 ## ❤️ Credits
 
@@ -120,7 +118,7 @@ The full list, with the reasons and what 1.21 changed, is in **[PORTLOG.md](PORT
   [Modrinth](https://modrinth.com/mod/spartan-weaponry) ·
   [source](https://github.com/ObliviousSpartan/SpartanWeaponry). All the content, art and ideas are theirs.
   Translations of the original by its contributors.
-- **Port** to NeoForge and Fabric 1.21.1, 1.21.11, 26.1.2, 26.2 and 26.3 — [Vladeezyy](https://github.com/Vladeezyy).
+- **Port** to NeoForge and Fabric 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3 and 26.4 — [Vladeezyy](https://github.com/Vladeezyy).
 - Bugs of **this port**: [issues](../../issues). Please don't report port bugs to the original author.
 
 ### License
@@ -142,8 +140,8 @@ Please download the mod only from the official pages.
 **Оружия — завались!**
 
 Неофициальный порт мода **[Spartan Weaponry](https://www.curseforge.com/minecraft/mc-mods/spartan-weaponry)** 3.2.1
-от **ObliviousSpartan** с Minecraft 1.20.1 на **NeoForge и Fabric 26.3** — со всем содержимым. Это ветка 26.3; 1.21.1 — в
-[`main`](../../tree/main), 1.21.11 — в [`mc/1.21.11`](../../tree/mc/1.21.11), 26.1.2 — в [`mc/26.1.2`](../../tree/mc/26.1.2), 26.2 — в [`mc/26.2`](../../tree/mc/26.2).
+от **ObliviousSpartan** с Minecraft 1.20.1 на **NeoForge и Fabric 26.4** — со всем содержимым. Это ветка 26.4; 1.21.1 — в
+[`main`](../../tree/main), 1.21.11 — в [`mc/1.21.11`](../../tree/mc/1.21.11), 26.1.2 — в [`mc/26.1.2`](../../tree/mc/26.1.2), 26.2 — в [`mc/26.2`](../../tree/mc/26.2), 26.3 — в [`mc/26.3`](../../tree/mc/26.3).
 
 <details>
 <summary><b>⚔️ О моде</b></summary>
@@ -177,15 +175,15 @@ Spartan Weaponry добавляет в Minecraft целый новый арсе�
 
 **NeoForge**
 
-- **NeoForge 26.3.0.95** или новее для Minecraft **26.3**.
+- **NeoForge 26.4.0.34-beta** или новее для Minecraft **26.4**.
 
 Других модов не нужно. По желанию: **Curios** (колчан на спине), **JEI** (рецепты наконечников и масел),
-**Shoulder Surfing** 5.x (прицеливание как с луком). У EMI и JEED пока нет версий под 26.3.
+**Shoulder Surfing** 5.x (прицеливание как с луком). У EMI и JEED пока нет версий под 26.4.
 
 **Fabric**
 
-- **Fabric Loader 0.19.5** или новее для Minecraft **26.3**.
-- **[Fabric API](https://modrinth.com/mod/fabric-api)** и **[Forge Config API Port](https://modrinth.com/mod/forge-config-api-port)** 21.11.1 или новее (настройки).
+- **Fabric Loader 0.20.1** или новее для Minecraft **26.4**.
+- **[Fabric API](https://modrinth.com/mod/fabric-api)** и **[Forge Config API Port](https://modrinth.com/mod/forge-config-api-port)** 26.4.4 или новее (настройки).
 
 По желанию: **JEI** (рецепты наконечников и масел), **Shoulder Surfing** 5.x. На Fabric у колчана нет слота на спине (это Curios, он есть только на NeoForge); колчан работает из хотбара.
 
@@ -234,17 +232,15 @@ Spartan Weaponry добавляет в Minecraft целый новый арсе�
 <details>
 <summary><b>✅ Проверено</b></summary>
 
-- **Функционально** (60 проверок на NeoForge 26.3.0.95, 58 на Fabric Loader 0.19.5 с Fabric API 0.165.0; проверки Curios —
+- **Функционально** (74 проверки на NeoForge 26.4.1.5 beta, 72 на Fabric Loader 0.20.1 с Fabric API 0.170.1; проверки Curios —
   только на NeoForge): большой лук, тяжёлый арбалет и метательное копьё с настоящим вводом, масла, особенности
   (досягаемость, бронебойность, двуручность, блок, обезглавливание), «Удачный бросок», колчаны, головы мобов, стол
   зачарований, рецепты, варка масел, добыча, сделки оружейника и их цены, мобы с большими луками, сохранение и перезаход, предметы
   из 1.20.1, датапаки.
-- **Release jar** на настоящем сервере NeoForge 26.3.0.95 и на выделенном сервере Fabric; сцена и нагрузочная сцена на
-  production-клиенте Fabric.
-- **Совместимость**: Sodium 0.9.3 beta, Iris 1.11.7, Lithium 0.26.2, FerriteCore 9.0.0, Jade 26.3, Shoulder Surfing 5.2,
-  JEI 31.16, Curios 17. На Fabric — с шейдерами Complementary; на NeoForge — без шейдерпака:
-  Iris 1.11.7 для NeoForge 26.3 падает в своих проходах рендера с включённым шейдерпаком (и на ванильном контенте).
-- Нет под 26.3: EMI, JEED, ModernFix, Shoulder Surfing 4.x. Нагрузочной сцены с замером FPS для 26.3 пока нет.
+- **Release jar** на настоящем сервере NeoForge 26.4.1.5 beta и на выделенном сервере Fabric. Dev-сервер запускается и на
+  Minecraft 26.4 (NeoForge 26.4.0.34 beta, Fabric API 0.169.4).
+- **Совместимость** с Sodium, Iris, Lithium, FerriteCore, Jade и Shoulder Surfing: прогоны были на 26.3, на 26.4 пока нет.
+- Нет под 26.4: EMI, ModernFix. Нагрузочной сцены с замером FPS для 26.4 пока нет.
 
 </details>
 
@@ -256,7 +252,7 @@ Spartan Weaponry добавляет в Minecraft целый новый арсе�
   [Modrinth](https://modrinth.com/mod/spartan-weaponry) ·
   [исходники](https://github.com/ObliviousSpartan/SpartanWeaponry). Всё содержимое, графика и идеи — его.
   Переводы оригинала — его участников.
-- **Порт** на NeoForge и Fabric 1.21.1, 1.21.11, 26.1.2, 26.2 и 26.3 — [Vladeezyy](https://github.com/Vladeezyy).
+- **Порт** на NeoForge и Fabric 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3 и 26.4 — [Vladeezyy](https://github.com/Vladeezyy).
 - О багах **порта** пишите в [issues](../../issues), а не автору оригинала.
 
 Порт распространяется под **GNU LGPL 3.0 only** ([LICENSE](LICENSE), GPL 3.0 — в [licenses/COPYING](licenses/COPYING)).

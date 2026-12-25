@@ -2,7 +2,6 @@ package com.oblivioussp.spartanweaponry.client;
 
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import java.util.function.Function;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.renderer.rendertype.RenderType;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -115,16 +114,16 @@ public class ClientHelper
 {
 	
 	// 1.21: GUI layers (1.20.1: Forge overlays with the same render methods)
-	public static final HudLayer LOAD_STATE = (graphics, delta) -> HudLoadState.render(Minecraft.getInstance().gui, graphics, delta.getGameTimeDeltaPartialTick(false), graphics.guiWidth(), graphics.guiHeight());
-	public static final HudLayer QUIVER_AMMO = (graphics, delta) -> HudQuiverAmmo.render(Minecraft.getInstance().gui, graphics, delta.getGameTimeDeltaPartialTick(false), graphics.guiWidth(), graphics.guiHeight());
-	public static final HudLayer OIL_USES = (graphics, delta) -> HudOilUses.render(Minecraft.getInstance().gui, graphics, delta.getGameTimeDeltaPartialTick(false), graphics.guiWidth(), graphics.guiHeight());
-	public static final HudLayer NEW_CROSSHAIR = (graphics, delta) -> HudCrosshair.render(Minecraft.getInstance().gui, graphics, delta.getGameTimeDeltaPartialTick(false), graphics.guiWidth(), graphics.guiHeight());
+	public static final HudLayer LOAD_STATE = (graphics) -> HudLoadState.render(Minecraft.getInstance().gui, graphics, graphics.deltaTracker().getGameTimeDeltaPartialTick(false), graphics.guiWidth(), graphics.guiHeight());
+	public static final HudLayer QUIVER_AMMO = (graphics) -> HudQuiverAmmo.render(Minecraft.getInstance().gui, graphics, graphics.deltaTracker().getGameTimeDeltaPartialTick(false), graphics.guiWidth(), graphics.guiHeight());
+	public static final HudLayer OIL_USES = (graphics) -> HudOilUses.render(Minecraft.getInstance().gui, graphics, graphics.deltaTracker().getGameTimeDeltaPartialTick(false), graphics.guiWidth(), graphics.guiHeight());
+	public static final HudLayer NEW_CROSSHAIR = (graphics) -> HudCrosshair.render(Minecraft.getInstance().gui, graphics, graphics.deltaTracker().getGameTimeDeltaPartialTick(false), graphics.guiWidth(), graphics.guiHeight());
 	
-	/** A HUD layer (NeoForge GuiLayer, Fabric HudElement). */
+	/** A HUD layer (NeoForge HudLayer, Fabric HudElement). */
 	@FunctionalInterface
 	public interface HudLayer
 	{
-		void render(GuiGraphicsExtractor graphics, DeltaTracker delta);
+		void render(GuiGraphicsExtractor graphics);
 	}
 	
 	// 1.21.4+: item model properties and tints are in WeaponryItemModels, used by the item definitions

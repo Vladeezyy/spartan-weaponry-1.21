@@ -1,7 +1,7 @@
 package com.oblivioussp.spartanweaponry.client.gui.components;
 
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -29,13 +29,13 @@ public class TexturedButton extends Button
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick)
+	protected void extractContents(GuiGraphicsExtractor guiGraphics)
 	{
 		int v = yTexStart;
 		if(!isActive())
 			v += yDiffTex * 2;
-		else if(isHoveredOrFocused())
+		else if(isHighlighted())
 			v += yDiffTex;
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, getX(), getY(), xTexStart, v, width, height, textureWidth, textureHeight);
+		guiGraphics.blit(GuiPipeline.TEXTURED, texture, getX(), getY(), xTexStart, v, width, height, textureWidth, textureHeight);
 	}
 }

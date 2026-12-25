@@ -402,3 +402,35 @@ CurseForge report (2026-11-10, Fabric 26.1.2): `ClassCastException: TagBlastingR
 - Fix: they extend `BlastingRecipe` / `SmeltingRecipe` (the serializer typed to vanilla's through a wildcard cast). The recipe keeps the first item of the result tag as its result, from the tags of the reload in progress (`LoadedTags.firstItem`, the tags the `tag_not_empty` condition reads), because other mods read that field: the old placeholder (a barrier on 26.x, an empty stack on 1.21.11) would have become Alloy Forgery forge recipes that make barriers. The furnace makes the kept result, with no tag lookup per smelted item.
 - Scene, data checks: "tag blasting: iron weapons melt into iron nuggets", "our recipes of a vanilla type are of its class". Before the fix the second one listed the 6 tag recipes of the dev world.
 - Verified: client scene 0 failed on NeoForge (68 checks) and Fabric (66 checks), dedicated server on both loaders; Alloy Forgery exists for 26.1.2 only, so it was run there.
+
+## 3.2.1.5: weapon damage and enchantments with Twilight Forest (Fabric, 2026-11-15)
+CurseForge report (2026-11, Fabric 26.1.2, with Twilight Forest and Mythic Metals): the weapons hit like a bare hand.
+- Cause: Twilight Forest bundles carminite-lib 4.9.823, a NeoForge API layer for Fabric. Its `ItemStack` mixin replaces both `forEachModifier` methods (`@WrapMethod` without the original) and asks `Item#carminite$getDefaultAttributeModifiers(ItemStack)` when the stack has no modifiers of its own, so our `ItemStackMixin` never ran and the weapons had no attribute modifiers. Its mixins of the enchanting table, `/enchant` and `enchant_randomly` likewise ask `Item#carminite$isPrimaryItemFor` / `#carminite$supportsEnchantment` instead of Fabric's `ALLOW_ENCHANTING` event (Sweeping Edge was offered on greatswords and warhammers). Mythic Metals is not involved.
+- Fix: `CarminiteAttributesMixin` and `CarminiteEnchantingMixin` give the weapon classes these three methods with our rules; they override carminite's interface defaults, and nothing calls them without Twilight Forest. Put on every branch (1.21.1–26.3, in 26.4 from the start); only 26.1.2 is released, the only version with a Twilight Forest build checked.
+- Dev runs with Twilight Forest and Mythic Metals: `-Pwith_tf` (Fabric).
+- Verified with `-Pwith_tf`: before the fix katana attack 1.0 and warhammer against diamond armour 0.6 (Hallowed oil, Sweep III and spear reach checks failed); after, 4.5 and 4.2, all checks pass except "modded material recipes skipped without the material", which fails by design (Mythic Metals adds tin). The scene without extra mods: 0 failed.
+
+## 26.4 (branch mc/26.4, 2026-12-25, 3.2.1.5+26.4.1)
+
+NeoForge 26.4.1.5-beta, Fabric Loader 0.20.1 + Fabric API 0.170.1, Forge Config API Port 26.4.4, Java 25, Fabric Loom 1.19. Curios 18.0.0-beta.2, JEI 32.5, Shoulder Surfing 5.4.1. EMI and ModernFix have no 26.4 version.
+
+- **Quiver screen**: slots are widgets in 26.4, and a click goes to the slot even if a widget over it has taken it. A click
+  that a priority button takes no longer reaches the slot under it; a click on the off hand slot beside the window is not
+  a click outside of it (it threw the carried stack away on Fabric).
+- **Oil lines of the tooltip**: NeoForge 26.4 does not post `RenderTooltipEvent.GatherComponents` for the tooltips of
+  slots, so "Can be coated with a Weapon Oil" and the oil picture were gone in every inventory. The line comes from
+  `ItemTooltipEvent`; the picture from `ItemStackClientMixin`, moved from the Fabric module to common.
+- The oil command argument: `SerializableArgument`, in the `COMMAND_ARGUMENT_TYPE` registry (was `ArgumentTypeInfo`).
+- HUD layers have no DeltaTracker argument; the partial tick is `graphics.deltaTracker().getGameTimeDeltaPartialTick(false)`
+  (`graphics.partialTicks()` is the length of the frame in ticks).
+- Item model properties and special renderers are entries of client registries; loot conditions have `constantValue` and
+  `validate`; the config type is `LOCAL` with the old file name `spartanweaponry-common.toml`.
+- Heavy crossbow: `Math.clamp` throws if the upper bound is below the lower one (`Mth.clamp` did not), and the load and aim
+  times can be changed by traits of addons, so the bounds are never below 0.
+- Dev scene: checks of the quiver clicks and of the oil tooltips; the creative tab is selected with `showTab` (26.4 has
+  two private methods with that signature); a screenshot of the oil HUD.
+- **Verified** (26.4.1): client scene 74/74 on NeoForge and 72/72 on Fabric, repeated; the screenshots look as on 26.3;
+  release jar on a real NeoForge 26.4.1.5-beta server and a dedicated Fabric server; dev server on Minecraft 26.4
+  (NeoForge 26.4.0.34-beta; Fabric API 0.169.4). In one NeoForge run the skeleton with a longbow did not shoot in its
+  10 seconds; the repeats passed, the check now prints the skeleton's state. Not run: Sodium, Iris, Shoulder Surfing and
+  the other compatibility mods, `-Pwith_tf`, the stress scene, a Fabric production client.

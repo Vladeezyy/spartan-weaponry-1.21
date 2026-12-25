@@ -13,7 +13,10 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
@@ -99,15 +102,35 @@ public class NeoForgePlatform implements Platform
 	}
 
 	@Override
-	public void openMenu(ServerPlayer player, MenuProvider provider, Consumer<net.minecraft.network.RegistryFriendlyByteBuf> data)
+	public void openMenu(ServerPlayer player, MenuProvider provider, Consumer<RegistryFriendlyByteBuf> data)
 	{
-		player.openMenu(provider, data);
+		player.openMenu(new MenuProvider()
+		{
+			@Override
+			public Component getDisplayName()
+			{
+				return provider.getDisplayName();
+			}
+
+			@Override
+			public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player)
+			{
+				return provider.createMenu(id, inventory, player);
+			}
+
+			// 26.4: the extra data of the menu comes from the provider
+			@Override
+			public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer)
+			{
+				data.accept(buffer);
+			}
+		});
 	}
 
 	@Override
 	public int onArrowLoose(ItemStack bow, Level level, Player player, int charge, boolean hasAmmo)
 	{
-		return EventHooks.onArrowLoose(bow, level, player, charge, hasAmmo);
+		return EventHooks.onArrowLoose(bow, level, player, charge);
 	}
 
 	@Override

@@ -18,7 +18,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -107,8 +107,8 @@ public class HarvesterWeaponTrait extends WeaponTrait implements IActionTraitCal
 				drops.forEach((stack) -> Block.popResource(levelIn, posIn, stack));
 				
 				levelIn.setBlockAndUpdate(posIn, state.setValue(ageProp, 0));
-				SoundType blockSound = state.getSoundType();
-				levelIn.playSound(null, posIn, blockSound.getBreakSound(), SoundSource.BLOCKS, blockSound.getVolume(), blockSound.getPitch());
+				BlockSoundSet blockSound = state.getSounds(levelIn);
+				blockSound.breakSound().ifPresent((sound) -> levelIn.playSound(null, posIn, sound.value(), SoundSource.BLOCKS, blockSound.volume(), blockSound.pitch()));
 				return true;
 			}
 		}

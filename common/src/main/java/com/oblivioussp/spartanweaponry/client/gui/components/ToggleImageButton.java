@@ -1,7 +1,7 @@
 package com.oblivioussp.spartanweaponry.client.gui.components;
 
 
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -39,7 +39,7 @@ public class ToggleImageButton extends Button
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor guiGraphics, int renderX, int renderY, float p_94285_) 
+	protected void extractContents(GuiGraphicsExtractor guiGraphics) 
 	{
 		extractDefaultSprite(guiGraphics);
 		int u = texStartU;
@@ -50,7 +50,7 @@ public class ToggleImageButton extends Button
 		if(isHovered())
 			v += hoverDiffV;
 		
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, textureLocation, getX(), getY(), u, v, width, height, textureWidth, textureHeight);
+		guiGraphics.blit(GuiPipeline.TEXTURED, textureLocation, getX(), getY(), u, v, width, height, textureWidth, textureHeight);
 //		if(isHovered)
 //			renderToolTip(guiGraphics, renderX, renderY);
 	}

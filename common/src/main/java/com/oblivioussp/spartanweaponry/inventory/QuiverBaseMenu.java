@@ -98,18 +98,18 @@ public abstract class QuiverBaseMenu extends AbstractContainerMenu
 		{
 			for(int j = 0; j < 9; j++)
 			{
-				addSlot(new Slot(inventory, 9 + (i * 9) + j, 8 + (j * 18), 51 + yOffset + (i * 18)));
+				addSlot(new Slot(inventory, 9 + (i * 9) + j, 8 + (j * 18), 51 + yOffset + (i * 18), Slot.Section.INVENTORY));
 			}
 		}
 		
 		// Player hotbar
 		for(int i = 0; i < 9; i++)
 		{
-			addSlot(new Slot(inventory, i, 8 + (i * 18), 109 + yOffset));
+			addSlot(new Slot(inventory, i, 8 + (i * 18), 109 + yOffset, Slot.Section.HOTBAR));
 		}
 		
 		// Offhand slot
-		addSlot(new Slot(inventory, 40, -21, handler.getSlots() == Defaults.SlotsQuiverHuge ? 127 : 109)
+		addSlot(new Slot(inventory, 40, -21, handler.getSlots() == Defaults.SlotsQuiverHuge ? 127 : 109, Slot.Section.EQUIPMENT)
 		{
 			@Override
 			public Identifier getNoItemIcon()

@@ -57,7 +57,7 @@ public class HudLoadState
 				int colour = loadProgress == 1.0f ? COLOUR_LOAD_READY : isLoaded ? COLOUR_LOADED : COLOUR_LOADING;
 				
 				if(!isLoaded)
-					posY = mc.getWindow().getGuiScaledHeight() - 3 - Mth.clamp(Mth.floor((16 * loadProgress) + partialTicks), 0, 16);
+					posY = mc.getWindow().getGuiScaledHeight() - 3 - Math.clamp(Mth.floor((16 * loadProgress) + partialTicks), 0, 16);
 		
 				if(loadSlot != -1 || isOffhand)
 					guiGraphics.fill(posX, posY, posX + 16, (mc.getWindow().getGuiScaledHeight() - 19) + 16, colour);

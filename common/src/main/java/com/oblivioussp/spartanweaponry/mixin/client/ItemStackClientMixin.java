@@ -1,4 +1,4 @@
-package com.oblivioussp.spartanweaponry.fabric.mixin.client;
+package com.oblivioussp.spartanweaponry.mixin.client;
 
 import java.util.Optional;
 
@@ -12,8 +12,8 @@ import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The oil picture of RenderTooltipEvent.GatherComponents (NeoForge puts it after the name; vanilla draws the tooltip
- * image there too). Only for items without a picture of their own.
+ * The oil picture, drawn after the name. No event for it: NeoForge 26.4 does not post RenderTooltipEvent.GatherComponents
+ * for the tooltips of slots any more, and Fabric has none. Only for items without a picture of their own.
  */
 @Mixin(ItemStack.class)
 public abstract class ItemStackClientMixin

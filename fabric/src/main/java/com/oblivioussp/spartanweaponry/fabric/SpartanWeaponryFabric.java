@@ -16,12 +16,12 @@ import com.oblivioussp.spartanweaponry.platform.Registrar;
 import com.oblivioussp.spartanweaponry.util.ClientConfig;
 import com.oblivioussp.spartanweaponry.util.Config;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
-import net.fabricmc.fabric.api.command.v2.ArgumentTypeRegistry;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -45,7 +45,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.storage.loot.LootPool;
-import net.neoforged.fml.config.ModConfig;
 
 public class SpartanWeaponryFabric implements ModInitializer
 {
@@ -60,7 +59,8 @@ public class SpartanWeaponryFabric implements ModInitializer
 		// Forge Config API Port loads a common config right in register(): the listeners come first
 		ModConfigEvents.loading(ModSpartanWeaponry.ID).register(config -> Config.onConfigChanged(config.getFileName(), config.getSpec()));
 		ModConfigEvents.reloading(ModSpartanWeaponry.ID).register(config -> Config.onConfigChanged(config.getFileName(), config.getSpec()));
-		ConfigRegistry.INSTANCE.register(ModSpartanWeaponry.ID, ModConfig.Type.COMMON, Config.CONFIG_SPEC);
+		// 26.4: COMMON is LOCAL; the file keeps its name
+		ConfigRegistry.INSTANCE.register(ModSpartanWeaponry.ID, ModConfig.Type.LOCAL, Config.CONFIG_SPEC, ModSpartanWeaponry.ID + "-common.toml");
 		ConfigRegistry.INSTANCE.register(ModSpartanWeaponry.ID, ModConfig.Type.CLIENT, ClientConfig.CONFIG_SPEC);
 		ModSpartanWeaponry.setup();
 
@@ -70,14 +70,7 @@ public class SpartanWeaponryFabric implements ModInitializer
 		ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(DecapitationModifiers.INSTANCE);
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> ModCommands.registerCommands(dispatcher));
-		ModCommands.registerArgumentTypes(new ModCommands.ArgumentRegistrar()
-		{
-			@Override
-			public <A extends com.mojang.brigadier.arguments.ArgumentType<?>, T extends net.minecraft.commands.synchronization.ArgumentTypeInfo.Template<A>> void register(String name, Class<A> argumentClass, net.minecraft.commands.synchronization.ArgumentTypeInfo<A, T> info)
-			{
-				ArgumentTypeRegistry.registerArgumentType(Identifier.fromNamespaceAndPath(ModSpartanWeaponry.ID, name), argumentClass, info);
-			}
-		});
+		ModCommands.registerArgumentTypes((name, type) -> Registry.register(BuiltInRegistries.COMMAND_ARGUMENT_TYPE, Identifier.fromNamespaceAndPath(ModSpartanWeaponry.ID, name), type));
 
 		// NeoForge TagsUpdatedEvent: on the server and on the client
 		CommonLifecycleEvents.TAGS_LOADED.register((registries, client) -> ReloadResourceEventHandler.onUpdateTags());

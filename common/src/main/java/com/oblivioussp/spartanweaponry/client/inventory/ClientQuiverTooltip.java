@@ -1,6 +1,5 @@
 package com.oblivioussp.spartanweaponry.client.inventory;
 
-import net.minecraft.client.renderer.RenderPipelines;
 import com.oblivioussp.spartanweaponry.client.ClientHelper;
 
 import com.oblivioussp.spartanweaponry.ModSpartanWeaponry;
@@ -11,6 +10,7 @@ import com.oblivioussp.spartanweaponry.util.Defaults;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.core.NonNullList;
@@ -101,7 +101,7 @@ public class ClientQuiverTooltip implements ClientTooltipComponent
 		blitPart(guiGraphics, slotX, slotY, TexturePart.SLOT);
 		
 		// 1.21.4+: the slot icons are GUI sprites
-		guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, isBoltQuiver ? QuiverBoltMenu.EMPTY_BOLT_SLOT : QuiverArrowMenu.EMPTY_ARROW_SLOT, slotX + 1, slotY + 1, 16, 16);
+		guiGraphics.blitSprite(GuiPipeline.TEXTURED, isBoltQuiver ? QuiverBoltMenu.EMPTY_BOLT_SLOT : QuiverArrowMenu.EMPTY_ARROW_SLOT, slotX + 1, slotY + 1, 16, 16);
 		
 		if(slotIdxIn == prioritySlot)
 			ClientHelper.renderSlotHighlight(guiGraphics, slotX + 1, slotY + 1, 0, 0x8040C040);
@@ -114,7 +114,7 @@ public class ClientQuiverTooltip implements ClientTooltipComponent
 	
 	protected void blitPart(GuiGraphicsExtractor guiGraphics, int posXIn, int posYIn, TexturePart partIn)
 	{
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, posXIn, posYIn, partIn.x, partIn.y, partIn.width, partIn.height, TEXTURE_SIZE, TEXTURE_SIZE);
+		guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, posXIn, posYIn, partIn.x, partIn.y, partIn.width, partIn.height, TEXTURE_SIZE, TEXTURE_SIZE);
 	}
 	
 	protected enum TexturePart

@@ -183,7 +183,7 @@ public class BoltEntity extends AbstractArrow
     	Level level = level();
     	Entity entity = result.getEntity();
         float velocity = (float)getDeltaMovement().length();
-        int damage = Mth.ceil(Mth.clamp((double)velocity * getBaseDamage(), 0.0D, 2.147483647E9D));
+        int damage = Mth.ceil(Math.clamp((double)velocity * getBaseDamage(), 0.0D, 2.147483647E9D));
         if(getPierceLevel() > 0) 
         {
         	if(piercingIgnoreEntityIds == null)

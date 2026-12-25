@@ -16,7 +16,7 @@ import com.oblivioussp.spartanweaponry.ModSpartanWeaponry;
 import com.oblivioussp.spartanweaponry.api.OilEffects;
 import com.oblivioussp.spartanweaponry.api.oil.OilEffect;
 
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
@@ -82,7 +82,7 @@ public class OilParser
 	{
 		// Port fix: 1.20.1 used || here and suggested "none" and "potion", which the command rejects
 		Set<Identifier> suggestions = oilRegistryIn.keySet().stream().filter((oil) -> !oil.equals(OilEffects.NONE.getId()) && !oil.equals(OilEffects.POTION.getId())).collect(Collectors.toSet());
-		return SharedSuggestionProvider.suggestResource(suggestions, builderIn);
+		return SuggestionContext.suggestResource(suggestions, builderIn);
 	}
 	
 	public CompletableFuture<Suggestions> fillSuggestions(SuggestionsBuilder builderIn, Registry<OilEffect> oilRegistryIn)

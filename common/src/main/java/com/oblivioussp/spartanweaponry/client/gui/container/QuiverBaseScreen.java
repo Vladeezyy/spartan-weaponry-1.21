@@ -1,6 +1,5 @@
 package com.oblivioussp.spartanweaponry.client.gui.container;
 
-import net.minecraft.client.renderer.RenderPipelines;
 import com.oblivioussp.spartanweaponry.client.ClientHelper;
 
 import com.oblivioussp.spartanweaponry.client.gui.components.TexturedButton;
@@ -9,9 +8,9 @@ import java.util.Optional;
 
 import com.oblivioussp.spartanweaponry.util.ItemNbt;
 
+import java.util.ArrayList;
 import java.util.List;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.oblivioussp.spartanweaponry.ModSpartanWeaponry;
 import com.oblivioussp.spartanweaponry.capability.IQuiverItemHandler;
 import com.oblivioussp.spartanweaponry.client.gui.components.ToggleImageButton;
@@ -25,9 +24,11 @@ import com.oblivioussp.spartanweaponry.util.Defaults;
 import com.oblivioussp.spartanweaponry.util.Log;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.ImageButton;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -41,7 +42,6 @@ public class QuiverBaseScreen<T extends QuiverBaseMenu> extends AbstractContaine
 	protected final Identifier GUI_TEXTURE_LARGE = Identifier.fromNamespaceAndPath(ModSpartanWeaponry.ID, "textures/gui/quiver_large.png");
 	protected final Identifier GUI_TEXTURE_HUGE = Identifier.fromNamespaceAndPath(ModSpartanWeaponry.ID, "textures/gui/quiver_huge.png");
 	
-	protected final Component PRIORITY_BUTTON_TOOLTIP = Component.literal("[").append(Component.translatable("gui." + ModSpartanWeaponry.ID + ".set_priority_slot")).append(Component.literal("]"));
 	protected final Component AMMO_COLLECT_ENABLED_BUTTON_TOOLTIP = Component.translatable("gui." + ModSpartanWeaponry.ID + ".ammo_collect_enabled");
 	protected final Component AMMO_COLLECT_DISABLED_BUTTON_TOOLTIP = Component.translatable("gui." + ModSpartanWeaponry.ID + ".ammo_collect_disabled");
 	
@@ -50,6 +50,8 @@ public class QuiverBaseScreen<T extends QuiverBaseMenu> extends AbstractContaine
 	protected final int ammoSlots;
 	protected int prioritySlot = 0;
 	protected boolean isAmmoCollectEnabled;
+	/** The buttons of this screen, drawn over the slots or beside the window */
+	private final List<Button> buttons = new ArrayList<>();
 
 	public QuiverBaseScreen(T screenContainer, Inventory inv, Component title) 
 	{
@@ -89,6 +91,7 @@ public class QuiverBaseScreen<T extends QuiverBaseMenu> extends AbstractContaine
 	protected void init()
 	{
 		super.init();
+		buttons.clear();
 		
 		// TODO: Combine tooltips for priority slot
 		ToggleImageButton ammoCollectButton = new ToggleImageButton(isAmmoCollectEnabled, leftPos - 18, topPos + 20, 16, 16, 177, 39, 17, 17, texture, 256, 256, (button) ->
@@ -98,68 +101,62 @@ public class QuiverBaseScreen<T extends QuiverBaseMenu> extends AbstractContaine
 			NetworkHandler.sendPacketToServer(new QuiverButtonPacket(isAmmoCollectEnabled));
 		}, Component.empty());
 		ammoCollectButton.setTooltip(Tooltip.create(isAmmoCollectEnabled ? AMMO_COLLECT_ENABLED_BUTTON_TOOLTIP : AMMO_COLLECT_DISABLED_BUTTON_TOOLTIP));
-		addRenderableWidget(ammoCollectButton);
+		buttons.add(addRenderableWidget(ammoCollectButton));
 		for(int i = 0; i < ammoSlots; i++)
 		{
 			Slot slot = menu.getSlot(i);
 			TexturedButton priorityButton = new TexturedButton(leftPos + slot.x - 1, topPos + slot.y - 1, 7, 7, 177, 1, 8, texture, 256, 256, (button) -> 
 			{
 				// Do button pushing actions here
-				prioritySlot = hoveredSlot.getContainerSlot();
-				NetworkHandler.sendPacketToServer(new QuiverPrioritySlotPacket(hoveredSlot.getContainerSlot()));
+				prioritySlot = slot.getContainerSlot();
+				NetworkHandler.sendPacketToServer(new QuiverPrioritySlotPacket(slot.getContainerSlot()));
 			}, Component.empty());
-//			priorityButton.setTooltip(Tooltip.create(PRIORITY_BUTTON_TOOLTIP));
-			addRenderableWidget(priorityButton);
+			buttons.add(addRenderableWidget(priorityButton));
 		}
 	}
 	
+	/**
+	 * 26.4: a slot is a widget too and comes before the buttons over it, and the container screen goes on to the slot (or
+	 * throws the carried item) after a widget took the click. A click on a button stays with the button, as before.
+	 */
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) 
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
 	{
-		// 1.21: Screen.render draws the background itself
-		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
-		if(menu.getCarried().isEmpty() && hoveredSlot != null && hoveredSlot.hasItem())
+		for(Button button : buttons)
 		{
-			List<Component> tooltipList = getTooltipFromItem(minecraft, hoveredSlot.getItem());
-			
-			// Show the priority button tooltip if the button is being hovered over
-			if(hoveredSlot.index < ammoSlots && 
-					mouseX > leftPos + hoveredSlot.x - 1 && mouseX < leftPos + hoveredSlot.x + 6 &&
-					mouseY > topPos + hoveredSlot.y - 1 && mouseY < topPos + hoveredSlot.y + 6)
-				tooltipList.add(0, PRIORITY_BUTTON_TOOLTIP);
+			if(!button.mouseClicked(event, doubleClick))
+				continue;
+			setFocused(button);
+			setDragging(event.isLeftMouse());
+			return true;
 		}
+		return super.mouseClicked(event, doubleClick);
+	}
+
+	/** The off hand slot is beside the window: a click on it is not one outside of it (NeoForge checks this, Fabric threw the item) */
+	@Override
+	protected boolean hasClickedOutside(double mouseX, double mouseY)
+	{
+		return getHoveredSlot() == null && super.hasClickedOutside(mouseX, mouseY);
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks)
+	public void extractBackground(GuiGraphicsExtractor guiGraphics)
 	{
-		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+		super.extractBackground(guiGraphics);
+		guiGraphics.blit(GuiPipeline.TEXTURED, texture, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 		int offhandY = ammoSlots == Defaults.SlotsQuiverHuge ? 122 : 104;
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos - 27, topPos + offhandY, 178, offhandY, 27, 29, 256, 256);
+		guiGraphics.blit(GuiPipeline.TEXTURED, texture, leftPos - 27, topPos + offhandY, 178, offhandY, 27, 29, 256, 256);
 
 		Slot highlightedSlot = menu.slots.get(prioritySlot);
 		ClientHelper.renderSlotHighlight(guiGraphics, leftPos + highlightedSlot.x, topPos + highlightedSlot.y, 0, 0x8040C040);
 	}
 	
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) 
+	protected void extractLabels(GuiGraphicsExtractor guiGraphics) 
 	{
 		String name = quiver.getHoverName().getString();
 		guiGraphics.text(font, quiver.getHoverName(), imageWidth / 2 - font.width(name) / 2, 5, 0xFF404040, false);
 		guiGraphics.text(font, playerInventoryTitle, 8, 42 + (ammoSlots == Defaults.SlotsQuiverHuge ? 18 : 0), 0xFF404040, false);
 	}
-	
-/*	protected void drawButtonTooltip(Button button, PoseStack poseStack, int x, int y)
-	{
-		if(menu.getCarried().isEmpty() && hoveredSlot != null && !hoveredSlot.hasItem())
-			renderTooltip(poseStack, PRIORITY_BUTTON_TOOLTIP, x, y);
-	}
-	
-	protected void drawAmmoCollectTooltip(Button button, PoseStack poseStack, int x, int y)
-	{
-		if(menu.getCarried().isEmpty())
-			renderTooltip(poseStack, isAmmoCollectEnabled ? AMMO_COLLECT_ENABLED_BUTTON_TOOLTIP : AMMO_COLLECT_DISABLED_BUTTON_TOOLTIP, x, y);
-	}*/
-
 }

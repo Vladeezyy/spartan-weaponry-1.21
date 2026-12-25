@@ -12,15 +12,27 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 
+import net.minecraft.commands.arguments.SerializableArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
-public class PotionArgument implements ArgumentType<PotionInput> 
+/** 26.4: argument types are entries of the command argument registry, Brigadier gets a wrapper (potion()). */
+public class PotionArgument implements SerializableArgument.ContextFree<PotionInput> 
 {
+	public static final PotionArgument INSTANCE = new PotionArgument();
+	public static final SerializableArgument.Type<PotionArgument> TYPE = SerializableArgument.singletonType(INSTANCE);
 	private static final Collection<String> EXAMPLES = Arrays.asList("spartanweaponry:undead");
 	
-	public static PotionArgument potion()
+	public static ArgumentType<PotionInput> potion()
 	{
-		return new PotionArgument();
+		return INSTANCE.toBrigadier();
+	}
+
+	@Override
+	public SerializableArgument.Type<PotionArgument> type()
+	{
+		return TYPE;
 	}
 
 	@Override
@@ -36,7 +48,7 @@ public class PotionArgument implements ArgumentType<PotionInput>
 	}
 	
 	@Override
-	public <S> CompletableFuture<Suggestions> listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) 
+	public CompletableFuture<Suggestions> listSuggestions(CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) 
 	{
 		StringReader reader = new StringReader(builder.getInput());
 		reader.setCursor(builder.getStart());

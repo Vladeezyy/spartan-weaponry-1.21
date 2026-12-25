@@ -12,6 +12,7 @@ import com.oblivioussp.spartanweaponry.util.Config;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 
 /**
@@ -36,6 +37,9 @@ public record WeaponsmithTradeItemFunction(int level) implements LootItemFunctio
 		result.set(DataComponents.ADDITIONAL_TRADE_COST, offered.getEmeraldCost());
 		return result;
 	}
+
+	@Override
+	public void validate(ValidationContext context) {}
 
 	@Override
 	public MapCodec<WeaponsmithTradeItemFunction> codec()

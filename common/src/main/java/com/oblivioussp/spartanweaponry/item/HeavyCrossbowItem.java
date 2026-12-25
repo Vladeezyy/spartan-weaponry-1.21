@@ -230,7 +230,7 @@ public class HeavyCrossbowItem extends CrossbowItem implements IReloadable, IHud
 	                    
 	                	// Account for lack of accuracy.
 	                	int stackAimTicks = getAimTicks(stack);
-	                    int inaccuracy = Mth.clamp(stackAimTicks - i, 0, stackAimTicks);
+	                    int inaccuracy = Math.clamp(stackAimTicks - i, 0, stackAimTicks);
 	                    float inaccuracyModifier = 0.0f;
 
 	                    if(inaccuracy != 0)		// Apply inaccuracy if there is any.
@@ -483,7 +483,7 @@ public class HeavyCrossbowItem extends CrossbowItem implements IReloadable, IHud
 	@Override
 	public float getLoadProgress(ItemStack stack, LivingEntity living)
 	{
-		return !isLoaded(stack) ? Mth.clamp((float)getLoadingTicks(stack, living) / (float)getFullLoadTicks(stack), 0.0f, 1.0f) : 0.0f;
+		return !isLoaded(stack) ? Math.clamp((float)getLoadingTicks(stack, living) / (float)getFullLoadTicks(stack), 0.0f, 1.0f) : 0.0f;
 	}
 	
 	// ---- ---- ---- ---- ---- ---- ---- ----
@@ -522,7 +522,7 @@ public class HeavyCrossbowItem extends CrossbowItem implements IReloadable, IHud
 	public int getFullLoadTicks(ItemStack stack)
 	{
 		int i = Enchants.level(stack, Enchantments.QUICK_CHARGE);
-		return Mth.clamp(loadTicks - 5 * i, 0, loadTicks);
+		return Math.clamp(loadTicks - 5 * i, 0, Math.max(0, loadTicks));
 	}
 	
 	public int getLoadingTicks(ItemStack stack, LivingEntity living)
@@ -533,7 +533,7 @@ public class HeavyCrossbowItem extends CrossbowItem implements IReloadable, IHud
 	public int getAimTicks(ItemStack stack)
 	{
 		int i = Enchants.level(stack, ModEnchantments.SHARPSHOOTER);
-		return Mth.clamp(aimTicks - 2 * i, 0, aimTicks);
+		return Math.clamp(aimTicks - 2 * i, 0, Math.max(0, aimTicks));
 	}
     
     @Override

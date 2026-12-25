@@ -258,7 +258,7 @@ public class ThrowingWeaponEntity extends AbstractArrow
 			
 			if(entity instanceof LivingEntity && shooter instanceof LivingEntity)
 			{
-				if(weapon.getItem() instanceof IWeaponTraitContainer &&  !entity.is(shooter))
+				if(weapon.getItem() instanceof IWeaponTraitContainer &&  entity != shooter)
 				{
 					IWeaponTraitContainer<Item> container = (IWeaponTraitContainer<Item>)weapon.getItem();
 	            	WeaponMaterial material = container.getMaterial();

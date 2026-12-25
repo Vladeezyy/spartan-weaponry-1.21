@@ -37,7 +37,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -93,9 +92,9 @@ public abstract class QuiverBaseItem extends Item
 		
 		// Have 6 separate states for the Heavy Arrow Quiver, instead of 4
 		if(ammoSlots >= Defaults.SlotsQuiverLarge)
-			ammo = Mth.clamp(ammo, 0, 5);
+			ammo = Math.clamp(ammo, 0, 5);
 		else
-			ammo = Mth.clamp(ammo, 0, 3);
+			ammo = Math.clamp(ammo, 0, 3);
 		
 		return ammo;
 	}

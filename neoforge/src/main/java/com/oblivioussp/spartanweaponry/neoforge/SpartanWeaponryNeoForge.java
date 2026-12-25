@@ -20,7 +20,6 @@ import com.oblivioussp.spartanweaponry.platform.Registrar;
 import com.oblivioussp.spartanweaponry.util.ClientConfig;
 import com.oblivioussp.spartanweaponry.util.Config;
 
-import net.minecraft.commands.synchronization.ArgumentTypeInfos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -158,14 +157,7 @@ public class SpartanWeaponryNeoForge
 		if(ev.getRegistryKey().equals(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS))
 			ev.register(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, id("decapitate"), () -> DecapitateLootModifier.CODEC);
 		if(ev.getRegistryKey().equals(Registries.COMMAND_ARGUMENT_TYPE))
-			ModCommands.registerArgumentTypes(new ModCommands.ArgumentRegistrar()
-			{
-				@Override
-				public <A extends com.mojang.brigadier.arguments.ArgumentType<?>, T extends net.minecraft.commands.synchronization.ArgumentTypeInfo.Template<A>> void register(String name, Class<A> argumentClass, net.minecraft.commands.synchronization.ArgumentTypeInfo<A, T> info)
-				{
-					ev.register(Registries.COMMAND_ARGUMENT_TYPE, id(name), () -> ArgumentTypeInfos.registerByClass(argumentClass, info));
-				}
-			});
+			ModCommands.registerArgumentTypes((name, type) -> ev.register(Registries.COMMAND_ARGUMENT_TYPE, id(name), () -> type));
 	}
 
 	private static Identifier id(String path)

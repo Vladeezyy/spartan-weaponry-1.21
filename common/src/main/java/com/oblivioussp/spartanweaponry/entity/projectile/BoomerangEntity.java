@@ -316,7 +316,7 @@ public class BoomerangEntity extends ThrowingWeaponEntity
 	protected boolean canBeCaughtInMidair(Entity shooter, Entity entityHit) 
 	{
 		// Only the shooter can catch the Boomerang
-		return shooter.is(entityHit);
+		return shooter == entityHit;
 	}
 	
 	// TODO: Spawn break particles when throwing weapon is broken

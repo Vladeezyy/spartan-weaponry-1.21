@@ -9,7 +9,7 @@ import com.oblivioussp.spartanweaponry.ModSpartanWeaponry;
 
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
-import net.minecraft.resources.RegistryOps;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.tags.TagKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -29,7 +29,7 @@ public record TagNotEmptyResourceCondition(Identifier tag) implements ResourceCo
 	}
 
 	@Override
-	public boolean test(@Nullable RegistryOps.RegistryInfoLookup registryInfo)
+	public boolean test(@Nullable HolderGetter.Provider registries)
 	{
 		// The entries come from the tags of the reload (LoadedTags): the lookup's named sets of a first load are
 		// unbound until the reload applies them (1.21.1 kept them through a mixin into TagManager.LoadResult)

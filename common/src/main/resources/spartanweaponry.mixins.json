@@ -17,6 +17,9 @@
 		"PiglinBruteMixin",
 		"WitherSkeletonMixin"
 	],
+	"client": [
+		"client.ItemStackClientMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	},

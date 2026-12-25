@@ -10,17 +10,29 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
+
+import net.minecraft.commands.arguments.SerializableArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import com.oblivioussp.spartanweaponry.api.OilEffects;
 import com.oblivioussp.spartanweaponry.api.oil.OilEffect;
 
 
-public class OilArgument implements ArgumentType<OilInput> 
+/** 26.4: argument types are entries of the command argument registry, Brigadier gets a wrapper (oil()). */
+public class OilArgument implements SerializableArgument.ContextFree<OilInput> 
 {
+	public static final OilArgument INSTANCE = new OilArgument();
+	public static final SerializableArgument.Type<OilArgument> TYPE = SerializableArgument.singletonType(INSTANCE);
 	private static final Collection<String> EXAMPLES = Arrays.asList("spartanweaponry:undead");
 	
-	public static OilArgument oil()
+	public static ArgumentType<OilInput> oil()
 	{
-		return new OilArgument();
+		return INSTANCE.toBrigadier();
+	}
+
+	@Override
+	public SerializableArgument.Type<OilArgument> type()
+	{
+		return TYPE;
 	}
 
 	@Override
@@ -36,7 +48,7 @@ public class OilArgument implements ArgumentType<OilInput>
 	}
 	
 	@Override
-	public <S> CompletableFuture<Suggestions> listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) 
+	public CompletableFuture<Suggestions> listSuggestions(CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) 
 	{
 		StringReader reader = new StringReader(builder.getInput());
 		reader.setCursor(builder.getStart());

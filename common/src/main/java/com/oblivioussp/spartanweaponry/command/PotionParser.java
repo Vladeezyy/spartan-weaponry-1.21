@@ -17,7 +17,7 @@ import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import com.oblivioussp.spartanweaponry.ModSpartanWeaponry;
 
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.Holder;
@@ -90,7 +90,7 @@ public class PotionParser
 	private CompletableFuture<Suggestions> suggestPotionEffect(SuggestionsBuilder builderIn, Registry<Potion> potionRegistryIn)
 	{
 		Set<Identifier> suggestions = potionRegistryIn.keySet().stream().filter((potion) -> !invalidPotionNames.contains(potion)).collect(Collectors.toSet());
-		return SharedSuggestionProvider.suggestResource(suggestions, builderIn);
+		return SuggestionContext.suggestResource(suggestions, builderIn);
 	}
 	
 	public CompletableFuture<Suggestions> fillSuggestions(SuggestionsBuilder builderIn, Registry<Potion> oilRegistryIn)

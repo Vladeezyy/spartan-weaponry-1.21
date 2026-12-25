@@ -11,11 +11,7 @@ accessible field net/minecraft/world/entity/LivingEntity lastHurt F
 accessible class net/minecraft/client/gui/screens/MenuScreens$ScreenConstructor
 accessible class net/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier
 accessible field net/minecraft/world/entity/item/ItemEntity target Ljava/util/UUID;
-# Fabric only: the item model properties and tints of the item definitions (NeoForge: register events), the menu screens
-accessible field net/minecraft/client/renderer/item/properties/conditional/ConditionalItemModelProperties ID_MAPPER Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
-accessible field net/minecraft/client/renderer/item/properties/numeric/RangeSelectItemModelProperties ID_MAPPER Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
-accessible field net/minecraft/client/color/item/ItemTintSources ID_MAPPER Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
-accessible method net/minecraft/client/gui/screens/MenuScreens register (Lnet/minecraft/world/inventory/MenuType;Lnet/minecraft/client/gui/screens/MenuScreens$ScreenConstructor;)V
+
 # The test scenes (port/)
 accessible field net/minecraft/world/entity/LivingEntity attackStrengthTicker I
 accessible method net/minecraft/world/entity/monster/Enderman teleport ()Z

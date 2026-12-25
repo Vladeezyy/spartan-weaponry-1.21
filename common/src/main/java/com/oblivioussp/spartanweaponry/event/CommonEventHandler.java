@@ -532,7 +532,7 @@ public class CommonEventHandler
     					else
     					{
     						currentAmmo += (maxAmmo - ItemNbt.read(pickedUpStack).getIntOr(ThrowingWeaponItem.NBT_AMMO_USED, 0));
-    						currentAmmo = Mth.clamp(currentAmmo, 0, maxAmmo);
+    						currentAmmo = Math.clamp(currentAmmo, 0, maxAmmo);
     						int ammoUsed = maxAmmo - currentAmmo;
     						ItemNbt.update(slotStack, (nbt) -> nbt.putInt(ThrowingWeaponItem.NBT_AMMO_USED, ammoUsed));
     						if(currentNotOriginalStack && pickedUpOriginalStack)
@@ -691,7 +691,7 @@ public class CommonEventHandler
 			// Combine ammo and durability
 			int maxAmmo = ((ThrowingWeaponItem)left.getItem()).getMaxAmmo(left);
 			int durability = left.getDamageValue() + right.getDamageValue();
-			int combinedAmmo = Mth.clamp((maxAmmo - leftAmmo) + (maxAmmo - rightAmmo), 0, throwingWeapon.getMaxAmmo(left));
+			int combinedAmmo = Math.clamp((maxAmmo - leftAmmo) + (maxAmmo - rightAmmo), 0, throwingWeapon.getMaxAmmo(left));
 			// Reduce ammo count if combined durability value exceeds maximum durability value
 			if(durability > left.getMaxDamage())
 			{

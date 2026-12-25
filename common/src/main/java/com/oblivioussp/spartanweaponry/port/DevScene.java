@@ -130,7 +130,7 @@ public final class DevScene
 		at(385, mc -> shot(mc, "creative_tab"));
 		at(390, mc -> mc.gui.setScreen(new TooltipScreen(List.of(new ItemStack(ModItems.GREATSWORDS.iron.get()), oiled(ModItems.KATANAS.diamond.get()),
 				new ItemStack(ModItems.HEAVY_CROSSBOWS.iron.get()), new ItemStack(ModItems.JAVELINS.iron.get())))));
-		at(405, mc -> shot(mc, "tooltip"));
+		at(405, mc -> { shot(mc, "tooltip"); checkOilTooltips(mc); });
 		// The oil coating layer: the same weapons plain (top) and oiled (bottom)
 		at(406, mc -> mc.gui.setScreen(new ItemsScreen(List.of(ModItems.KATANAS.diamond.get(), ModItems.GREATSWORDS.iron.get(), ModItems.SPEARS.gold.get(), ModItems.BATTLEAXES.netherite.get()))));
 		at(409, mc -> shot(mc, "oil_coating"));
@@ -143,6 +143,7 @@ public final class DevScene
 		// First person: oiled katana
 		at(525, mc -> server(mc, DevScene::firstPerson));
 		at(560, mc -> { setHudHidden(mc, false); shot(mc, "first_person_oiled"); });
+		at(564, mc -> shot(mc, "oil_hud"));
 		// Longbow with real input: draw, screenshot, shoot the golem
 		at(565, mc -> server(mc, DevScene::prepareLongbow));
 		at(600, mc -> mc.options.keyUse.setDown(true));
@@ -183,7 +184,10 @@ public final class DevScene
 		at(1290, mc -> mc.options.keyUse.setDown(true));
 		at(1292, mc -> mc.options.keyUse.setDown(false));
 		at(1310, mc -> { check("quiver screen opens", mc.gui.screen() != null && mc.gui.screen().getClass().getSimpleName().contains("Quiver"), mc.gui.screen()); shot(mc, "quiver_huge"); });
-		at(1315, mc -> { if(mc.gui.screen() != null) mc.player.closeContainer(); setHudHidden(mc, true); });
+		at(1311, mc -> clickQuiverScreen(mc, 1, -5, -5));
+		at(1312, mc -> { check("a click on a priority button does not take the ammo under it", mc.player.containerMenu.getCarried().isEmpty(), mc.player.containerMenu.getCarried()); clickQuiverScreen(mc, 0, 0, 0); });
+		at(1313, mc -> { check("a click on a quiver slot takes its ammo", !mc.player.containerMenu.getCarried().isEmpty(), mc.player.containerMenu.getCarried()); clickQuiverScreen(mc, mc.player.containerMenu.slots.size() - 1, 0, 0); });
+		at(1318, mc -> { server(mc, DevScene::checkQuiverClicks); if(mc.gui.screen() != null) mc.player.closeContainer(); setHudHidden(mc, true); });
 		// Server side checks
 		at(1320, mc -> server(mc, DevScene::oil));
 		at(1325, mc -> server(mc, DevScene::prepareMelee));
@@ -348,8 +352,8 @@ public final class DevScene
 				{
 					// NeoForge: its own pages follow the selected tab
 				}
-				// The private selectTab(CreativeModeTab), found by its signature: its name differs on a production (intermediary) client
-				var select = java.util.Arrays.stream(CreativeModeInventoryScreen.class.getDeclaredMethods()).filter(m -> m.getReturnType() == void.class && java.util.Arrays.equals(m.getParameterTypes(), new Class<?>[] { net.minecraft.world.item.CreativeModeTab.class })).findFirst().orElseThrow(NoSuchMethodException::new);
+				// By name: 26.4 has two private methods with this signature, and selectTab only finds the tabs of the open page
+				var select = CreativeModeInventoryScreen.class.getDeclaredMethod("showTab", CreativeModeTab.class);
 				select.setAccessible(true);
 				select.invoke(screen, tab);
 			}
@@ -768,6 +772,61 @@ public final class DevScene
 		player.getInventory().setSelectedSlot(0);
 	}
 
+	private static void checkOilTooltips(Minecraft mc)
+	{
+		List<String> lines = Screen.getTooltipFromItem(mc, new ItemStack(ModItems.KATANAS.diamond.get())).stream().map(Component::getString).toList();
+		String oilable = Component.translatable("tooltip.spartanweaponry.oilable").getString();
+		check("an oilable weapon says so under its name", lines.size() > 1 && lines.get(1).equals(oilable) && lines.indexOf(oilable) == lines.lastIndexOf(oilable), lines);
+		ItemStack oiled = oiled(ModItems.KATANAS.diamond.get());
+		check("an oiled weapon shows the oil picture instead", oiled.getTooltipImage().orElse(null) instanceof com.oblivioussp.spartanweaponry.inventory.tooltip.OilCoatingTooltip
+				&& Screen.getTooltipFromItem(mc, oiled).stream().noneMatch(line -> line.getString().equals(oilable)), oiled.getTooltipImage());
+	}
+
+	/** A left click at an offset from the middle of a slot of the open quiver screen (26.4: the screen asks the mouse handler for the slot) */
+	private static void clickQuiverScreen(Minecraft mc, int slotIndex, int dx, int dy)
+	{
+		if(!(mc.gui.screen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> screen))
+		{
+			check("quiver screen is open for the click", false, mc.gui.screen());
+			return;
+		}
+		int left = 0, top = 0;
+		var slot = mc.player.containerMenu.getSlot(slotIndex);
+		try
+		{
+			var type = net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.class;
+			left = sceneField(type, "leftPos").getInt(screen);
+			top = sceneField(type, "topPos").getInt(screen);
+			double x = left + slot.x + 8 + dx + 0.5, y = top + slot.y + 8 + dy + 0.5;
+			var window = mc.getWindow();
+			sceneField(net.minecraft.client.MouseHandler.class, "xpos").setDouble(mc.mouseHandler, x * window.getScreenWidth() / window.getGuiScaledWidth());
+			sceneField(net.minecraft.client.MouseHandler.class, "ypos").setDouble(mc.mouseHandler, y * window.getScreenHeight() / window.getGuiScaledHeight());
+			var event = new net.minecraft.client.input.MouseButtonEvent(x, y, new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0));
+			screen.mouseClicked(event, false);
+			screen.mouseReleased(event);
+		}
+		catch(ReflectiveOperationException e)
+		{
+			check("quiver screen click", false, e);
+		}
+	}
+
+	private static java.lang.reflect.Field sceneField(Class<?> owner, String name) throws NoSuchFieldException
+	{
+		java.lang.reflect.Field field = owner.getDeclaredField(name);
+		field.setAccessible(true);
+		return field;
+	}
+
+	private static void checkQuiverClicks(ServerPlayer player)
+	{
+		int priority = ItemNbt.read(player.getInventory().getItem(0)).getIntOr(com.oblivioussp.spartanweaponry.item.QuiverBaseItem.NBT_PROIRITY_SLOT, 0);
+		check("a priority button sets the priority slot on the server", priority == 1, priority);
+		check("the ammo goes into the off hand slot beside the window, not on the ground", player.getOffhandItem().is(ModItems.IRON_ARROW.get()) && player.containerMenu.getCarried().isEmpty()
+				&& player.level().getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(6), e -> e.getItem().is(ModItems.IRON_ARROW.get())).isEmpty(), player.getOffhandItem() + ", carried " + player.containerMenu.getCarried());
+		player.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+	}
+
 	// ------------------------------------------------------------------------------------------------- melee
 
 	private static void oil(ServerPlayer player)
@@ -1092,7 +1151,9 @@ public final class DevScene
 		Skeleton skeleton = (Skeleton)level.getEntity(skeletonId);
 		Villager villager = (Villager)level.getEntity(villagerId);
 		long arrows = level.getEntitiesOfClass(AbstractArrow.class, new AABB(stage.offset(-30, 0, 0)).inflate(20)).stream().filter(a -> a.getOwner() == skeleton).count();
-		check("issue #185: a skeleton with a longbow shoots", skeleton != null && (arrows > 0 || villager.getHealth() < 500.0F), "arrows " + arrows + ", villager " + (villager == null ? "gone" : villager.getHealth()));
+		check("issue #185: a skeleton with a longbow shoots", skeleton != null && (arrows > 0 || villager.getHealth() < 500.0F), "arrows " + arrows + ", villager " + (villager == null ? "gone" : villager.getHealth())
+				+ (skeleton == null ? ", no skeleton" : ", skeleton " + skeleton.getHealth() + " at " + skeleton.blockPosition().subtract(stage).toShortString() + " with " + skeleton.getMainHandItem()
+				+ ", target " + skeleton.getTarget() + ", drawing for " + skeleton.getTicksUsingItem() + ", age " + skeleton.tickCount));
 		if(skeleton != null)
 			skeleton.discard();
 		if(villager != null)
@@ -1266,7 +1327,7 @@ public final class DevScene
 		}
 
 		@Override
-		public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
+		public void extractRenderState(GuiGraphicsExtractor graphics)
 		{
 			graphics.fill(0, 0, width, height, 0xFF2B2B33);
 			for(int i = 0; i < stacks.size(); i++)
@@ -1277,7 +1338,7 @@ public final class DevScene
 				List<net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent> components = new ArrayList<>();
 				lines.forEach(line -> components.add(net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent.create(line.getVisualOrderText())));
 				stack.getTooltipImage().map(com.oblivioussp.spartanweaponry.client.ClientHelper::createTooltipComponent).ifPresent(image -> components.add(Math.min(1, components.size()), image));
-				graphics.tooltip(font, components, (i % 2) * width / 2 + 4, (i / 2) * height / 2 + 16, net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner.INSTANCE, null, false);
+				graphics.tooltip(font, components, (i % 2) * width / 2 + 4, (i / 2) * height / 2 + 16, net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner.INSTANCE, null, 0);
 				for(Component line : lines)
 					if(line.getString().contains("tooltip.spartanweaponry") || line.getString().contains("item.spartanweaponry"))
 						Log.info("[scene] CHECK FAIL untranslated tooltip line (" + line.getString() + ")");
@@ -1296,7 +1357,7 @@ public final class DevScene
 		}
 
 		@Override
-		public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
+		public void extractRenderState(GuiGraphicsExtractor graphics)
 		{
 			graphics.fill(0, 0, width, height, 0xFF2B2B33);
 			float scale = Math.min(width / (items.size() * 20.0F), height / 40.0F);

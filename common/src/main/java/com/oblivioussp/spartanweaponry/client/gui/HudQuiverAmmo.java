@@ -1,8 +1,8 @@
 package com.oblivioussp.spartanweaponry.client.gui;
 
 import org.joml.Matrix3x2fStack;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.client.renderer.RenderPipelines;
 import com.oblivioussp.spartanweaponry.init.ModDataComponents;
 import net.minecraft.world.item.component.ItemContainerContents;
 
@@ -80,7 +80,7 @@ public class HudQuiverAmmo
         
 //        RenderSystem.setShaderTexture(0, WIDGETS);
         
-		guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, OFFHAND_SLOT, 29, 24, 0, 1, offsetX, offsetY, 22, 22);
+		guiGraphics.blitSprite(GuiPipeline.TEXTURED, OFFHAND_SLOT, 29, 24, 0, 1, offsetX, offsetY, 22, 22);
 		guiGraphics.fakeItem(quiverStack, offsetX + 3, offsetY + 3);
 		guiGraphics.text(font, ammoStr, offsetX + 20 - font.width(ammoStr), offsetY + 13, ammoCount == 0 ? 0xFFFF6060 : 0xFFFFC000, true);
 //		font.drawInBatch(ammoStr, offsetX + 20 - font.width(ammoStr), offsetY + 13, ammoCount == 0 ? 0xFF6060 : 0xFFC000, true, poseStack.last().pose(), renderBuffer, Font.DisplayMode.NORMAL, 0, 0xF000F0);

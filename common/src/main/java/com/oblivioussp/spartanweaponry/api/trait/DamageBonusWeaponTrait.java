@@ -60,7 +60,7 @@ public class DamageBonusWeaponTrait extends MeleeCallbackWeaponTrait
 				return baseDamage;
 			float velocity = attacker.getPersistentData().getFloat(SpartanWeaponryAPI.MOD_ID + "_riding_velocity");
 			attacker.getPersistentData().putFloat(SpartanWeaponryAPI.MOD_ID + "_riding_velocity", 0.0f);
-			bonusDamage *= Mth.clamp(velocity / APIConfigValues.damageBonusRidingVelocityForMaxBonus, 0.0f, 1.0f);*/
+			bonusDamage *= Math.clamp(velocity / APIConfigValues.damageBonusRidingVelocityForMaxBonus, 0.0f, 1.0f);*/
 			return attacker.getVehicle() != null ? baseDamage + bonusDamage : baseDamage;
 		};
 		

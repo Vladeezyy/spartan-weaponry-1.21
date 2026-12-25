@@ -1,14 +1,13 @@
 package com.oblivioussp.spartanweaponry.init;
 
 import com.oblivioussp.spartanweaponry.util.Sounds;
-import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.world.item.Item;
 import com.oblivioussp.spartanweaponry.platform.Registrar;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.commands.synchronization.ArgumentTypeInfo;
 
+import java.util.function.BiConsumer;
 import java.util.function.Predicate;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -27,9 +26,9 @@ import com.oblivioussp.spartanweaponry.util.OilHelper;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.commands.synchronization.ArgumentTypeInfos;
-import net.minecraft.commands.synchronization.SingletonArgumentInfo;
+import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -50,7 +49,7 @@ public class ModCommands
 	public static void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher)
 	{
 		// Command "spartanweaponry". Currently only has the "applyOil", "applyPotionOil" and "clearOil" sub-commands
-		Predicate<CommandSourceStack> requireOPPermission = (commandSource) -> net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS).test(commandSource);
+		Predicate<CommandSourceStack> requireOPPermission = Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS);
 		LiteralArgumentBuilder<CommandSourceStack> command = Commands.literal("spartanweaponry").requires(requireOPPermission);
 		
     	command.then(Commands.literal("applyOil").			// Apply Oil command
@@ -125,15 +124,10 @@ public class ModCommands
 		return 1;
 	}
 	
-	/** The argument types (NeoForge: ArgumentTypeInfos.registerByClass + the registry, Fabric: ArgumentTypeRegistry). */
-	public static void registerArgumentTypes(ArgumentRegistrar registrar)
+	/** The argument types (NeoForge: RegisterEvent, Fabric: Registry.register). */
+	public static void registerArgumentTypes(BiConsumer<String, SerializableArgument.Type<?>> registrar)
 	{
-		registrar.register("oil", OilArgument.class, SingletonArgumentInfo.contextFree(OilArgument::oil));
-		registrar.register("potion", PotionArgument.class, SingletonArgumentInfo.contextFree(PotionArgument::potion));
-	}
-	
-	public interface ArgumentRegistrar
-	{
-		<A extends ArgumentType<?>, T extends ArgumentTypeInfo.Template<A>> void register(String name, Class<A> argumentClass, ArgumentTypeInfo<A, T> info);
+		registrar.accept("oil", OilArgument.TYPE);
+		registrar.accept("potion", PotionArgument.TYPE);
 	}
 }

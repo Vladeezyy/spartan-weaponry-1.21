@@ -17,7 +17,7 @@ public class SlotItemHandler extends Slot
 
 	public SlotItemHandler(IItemHandler itemHandler, int index, int xPosition, int yPosition)
 	{
-		super(EMPTY, index, xPosition, yPosition);
+		super(EMPTY, index, xPosition, yPosition, Slot.Section.CONTAINER);
 		this.itemHandler = itemHandler;
 		this.index = index;
 	}
