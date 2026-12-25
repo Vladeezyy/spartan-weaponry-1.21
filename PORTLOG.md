@@ -432,5 +432,14 @@ NeoForge 26.4.1.5-beta, Fabric Loader 0.20.1 + Fabric API 0.170.1, Forge Config 
 - **Verified** (26.4.1): client scene 74/74 on NeoForge and 72/72 on Fabric, repeated; the screenshots look as on 26.3;
   release jar on a real NeoForge 26.4.1.5-beta server and a dedicated Fabric server; dev server on Minecraft 26.4
   (NeoForge 26.4.0.34-beta; Fabric API 0.169.4). In one NeoForge run the skeleton with a longbow did not shoot in its
-  10 seconds; the repeats passed, the check now prints the skeleton's state. Not run: Sodium, Iris, Shoulder Surfing and
-  the other compatibility mods, `-Pwith_tf`, the stress scene, a Fabric production client.
+  10 seconds; the repeats passed, the check now prints the skeleton's state. Not run:
+  `-Pwith_tf`, a Fabric production client.
+- **Shoulder Surfing plugin**: 5.x reads `entrypoints` (an array) from `shouldersurfing_plugin.json`; ours had the
+  `entrypoint` of 4.x, so the plugin was not loaded ("does not contain an entrypoints key", on 26.3 too) and weapons
+  with a custom crosshair did not aim like a bow. Both loaders now log "Registering plugin for Spartan Weaponry".
+- **Compatibility** (26.4.1, `tools/compattest.sh`: Sodium, Iris, Lithium, FerriteCore, Jade, Shoulder Surfing 5.4.1): client
+  scene 76/76 on NeoForge, 74/74 on Fabric.
+- **Stress scene** (26.4.1): 20/20 on both. Measured with other test runs on the machine: 400 armor stands with weapons
+  + 160 frames 40-44 FPS on NeoForge, 52-61 on Fabric (vanilla swords 55-60 and 67-102); 80 mobs vs golems 59-120 FPS;
+  600 projectiles 59 and 103 FPS. The first run showed exactly 30 FPS there: the game's afk limit after a minute without
+  input, now off in the scene.

@@ -177,6 +177,8 @@ public final class StressScene
 		if(!opened && mc.gui.screen() instanceof TitleScreen)
 		{
 			opened = true;
+			// 26.4: after a minute without input the game goes down to 30 FPS (the afk limit), the measurements would show that
+			mc.options.inactivityFpsLimit().set(net.minecraft.client.InactivityFpsLimit.MINIMIZED);
 			if(mc.getLevelSource().levelExists(WORLD))
 				mc.createWorldOpenFlows().openWorld(WORLD, () -> mc.gui.setScreen(new TitleScreen()));
 			else
